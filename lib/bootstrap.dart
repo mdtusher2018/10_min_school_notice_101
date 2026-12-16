@@ -70,7 +70,15 @@ class _BootShell extends StatelessWidget {
       );
 }
 
-/// Plain English on purpose: localization itself may be what failed to start.
+/// Plain English on purpose: localization itself may be what failed to start,
+/// so these can't come from `LocaleKeys` (the generator only covers text that
+/// is shown after `EasyLocalization` is up).
+abstract final class _BootText {
+  static const title = "Couldn't start the app";
+  static const retry = 'Retry';
+}
+
+/// Shown when startup fails, before any translations exist.
 class _BootError extends StatelessWidget {
   const _BootError({required this.onRetry});
   final VoidCallback onRetry;
@@ -86,9 +94,9 @@ class _BootError extends StatelessWidget {
           children: [
             Icon(Icons.warning_amber_rounded, size: 48, color: context.colors.error),
             SizedBox(height: sp.lg),
-            Text("Couldn't start the app", style: Theme.of(context).textTheme.titleMedium),
+            Text(_BootText.title, style: Theme.of(context).textTheme.titleMedium),
             SizedBox(height: sp.lg),
-            FilledButton(onPressed: onRetry, child: const Text('Retry')),
+            FilledButton(onPressed: onRetry, child: const Text(_BootText.retry)),
           ],
         ),
       ),

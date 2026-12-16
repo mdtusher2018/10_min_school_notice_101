@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:notice_101/core/l10n/locale_keys.g.dart';
 
 /// The single failure type the rest of the app sees. Data layers translate
 /// anything that can go wrong (Dio, parsing, storage) into one of these, so
@@ -33,8 +34,8 @@ sealed class AppFailure implements Exception {
 
   /// Translation key for the friendly sentence shown under an error title.
   String get subtitleKey => switch (this) {
-        NetworkFailure() || TimeoutFailure() => 'error.subtitle',
-        _ => 'error.subtitleGeneric',
+        NetworkFailure() || TimeoutFailure() => LocaleKeys.error_subtitle,
+        _ => LocaleKeys.error_subtitleGeneric,
       };
 }
 

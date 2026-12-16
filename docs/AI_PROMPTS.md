@@ -34,3 +34,48 @@ Result: this version (reload-based demo states, reset, swipe toggle, architectur
 
 Result: debug actions are now Riverpod state (`DebugController`); notices providers watch its epoch, rebuild
 clean and fetch immediately. List state became a sealed `Loading | Loaded | Failed` machine.
+
+
+---
+
+# Second AI session: review and refactor (Claude)
+
+I uploaded the finished project and the brief, then used a second session to review it against the
+brief and to plan the long-term structure. Prompts are verbatim (including typos).
+
+## Prompt 7
+Attached: `Assessment_Brief.pdf` and the project ZIP.
+
+> read the task, any my projects, and rate this
+
+Result: a static review against the brief. It scored the project 78/100 and listed what to fix: the broken
+template `widget_test.dart`, dead files from an earlier iteration, a stale README, and the missing
+screenshots and recording.
+
+## Prompt 8
+> base on the project and docs/prompt update the readme file since readme not properly updated and the zip i provided it's downloaded from github so i think readme also needs a fixed for it, and in long run i could achive all service properly, for a robust app, apiservice instead of direct dio use, same for localstorage service, and data label, model and mapper was skiped this version, usecase also skiped, 
+> notices_provider.dart was created extra it will moved to dependency(core), used async notifier(from riverpod), since needed the state clear manually that's why state notifier used, async notifier keep last state on refresh,  that's why skiped, state seled class was manually created it could be created by freezed for more clean code, and check if their auto retry implemented on api fail, if not add it that it also was possible to implemented, in api service we could enfource cirtificats pinning, and so on what is best for it
+
+Result: a corrected README (clone instead of ZIP, accurate feature list, known gaps) and a long-term
+roadmap. It confirmed automatic retry is not implemented and described how to add it (GET only, backoff,
+and not with the debug "fail once" switch), plus certificate pinning notes.
+
+## Prompt 9
+> provide me the .vscode file so i can hide the genarated file and 1 think i noticed `onGenerateTitle: (_) => 'app.title'.tr(),` this is hand writen code is their any way to make it genarated
+
+Result: a `.vscode/settings.json` that hides generated files, and the `easy_localization` key generator
+(`LocaleKeys`) as the way to remove string-literal keys.
+
+## Prompt 10
+Attached: the updated `lib.zip`.
+
+> here's my updated zip i want here to introduced easy_localization genarator only so the final remainning hardcoded code can be replaced too
+
+Result: added `core/l10n/locale_keys.g.dart` and replaced every `'section.key'.tr()` with a `LocaleKeys`
+constant. The three string-built keys (filter label, category label, error subtitle) became typed `switch`
+extensions. The startup error text stays plain English on purpose, because localization may be what failed.
+
+## Prompt 11
+> good, now update the prompt and read me base on this final update and this tile i'll make the last commit
+
+Result: this log and the final README.

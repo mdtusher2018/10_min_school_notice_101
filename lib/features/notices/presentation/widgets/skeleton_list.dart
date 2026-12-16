@@ -8,7 +8,8 @@ class SkeletonList extends StatefulWidget {
   State<SkeletonList> createState() => _SkeletonListState();
 }
 
-class _SkeletonListState extends State<SkeletonList> with SingleTickerProviderStateMixin {
+class _SkeletonListState extends State<SkeletonList>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 900),
@@ -25,13 +26,16 @@ class _SkeletonListState extends State<SkeletonList> with SingleTickerProviderSt
     final sp = context.sp;
     final color = context.colors.surfaceContainerHighest;
     Widget bar(double widthFactor, double height) => FractionallySizedBox(
-          widthFactor: widthFactor,
-          alignment: Alignment.centerLeft,
-          child: Container(
-            height: height,
-            decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(6)),
-          ),
-        );
+      widthFactor: widthFactor,
+      alignment: Alignment.centerLeft,
+      child: Container(
+        height: height,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(6),
+        ),
+      ),
+    );
 
     return FadeTransition(
       opacity: Tween<double>(begin: 0.45, end: 1).animate(_pulse),
@@ -45,11 +49,15 @@ class _SkeletonListState extends State<SkeletonList> with SingleTickerProviderSt
             Container(
               width: 48,
               height: 48,
-              decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(sp.md)),
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(sp.md),
+              ),
             ),
             SizedBox(width: sp.md),
             Expanded(
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   bar(1, 12),
                   SizedBox(height: sp.sm),

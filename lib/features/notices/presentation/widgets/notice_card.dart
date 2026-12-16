@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:notice_101/core/l10n/locale_keys.g.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 import 'package:notice_101/features/notices/domain/notice.dart';
 import 'package:notice_101/features/notices/presentation/utils/formatters.dart';
+import 'package:notice_101/features/notices/presentation/utils/l10n_labels.dart';
 
 /// Unread is shown with more than colour: bold title, a "New" text pill with
 /// a dot, a heavier border and full opacity. Read cards fade back.
@@ -32,7 +34,7 @@ class NoticeCard extends StatelessWidget {
     final sp = context.sp;
     final unread = !notice.isRead;
     final meta = '${relativeTime(notice.publishedAt, lang: lang)} · '
-        '${'category.${notice.category.name}'.tr()}';
+        '${notice.category.labelKey.tr()}';
 
     return AnimatedOpacity(
       duration: const Duration(milliseconds: 200),
@@ -83,7 +85,7 @@ class NoticeCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                    if (unread) _NewPill(label: 'notices.new'.tr()),
+                    if (unread) _NewPill(label: LocaleKeys.notices_new.tr()),
                   ],
                 ),
                 AnimatedSize(
@@ -103,7 +105,7 @@ class NoticeCard extends StatelessWidget {
                                   SizedBox(height: sp.sm),
                                   Chip(
                                     avatar: const Icon(Icons.attach_file, size: 18),
-                                    label: Text('notices.attachment'.tr()),
+                                    label: Text(LocaleKeys.notices_attachment.tr()),
                                   ),
                                 ],
                               ],

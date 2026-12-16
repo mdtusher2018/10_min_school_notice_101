@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:notice_101/core/debug/debug_controller.dart';
+import 'package:notice_101/core/l10n/locale_keys.g.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 import 'package:notice_101/features/notices/domain/notice.dart';
 import 'package:notice_101/features/notices/domain/notice_filter.dart';
@@ -11,6 +12,7 @@ import 'package:notice_101/features/notices/presentation/notice_view_controller.
 import 'package:notice_101/features/notices/presentation/notices_controller.dart';
 import 'package:notice_101/features/notices/presentation/notices_state.dart';
 import 'package:notice_101/features/notices/presentation/utils/formatters.dart';
+import 'package:notice_101/features/notices/presentation/utils/l10n_labels.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_card.dart';
 import 'package:notice_101/features/notices/presentation/widgets/skeleton_list.dart';
 import 'package:notice_101/features/notices/presentation/widgets/state_view.dart';
@@ -36,9 +38,9 @@ class NoticesScreen extends ConsumerWidget {
           child: StateView(
             icon: Icons.warning_amber_rounded,
             isError: true,
-            title: 'error.title'.tr(),
+            title: LocaleKeys.error_title.tr(),
             subtitle: failure.subtitleKey.tr(),
-            actionLabel: 'error.retry'.tr(),
+            actionLabel: LocaleKeys.error_retry.tr(),
             onAction: controller.reload,
           ),
         ),
@@ -50,11 +52,11 @@ class NoticesScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Row(
           children: [
-            Text('notices.title'.tr(), style: const TextStyle(fontWeight: FontWeight.w700)),
+            Text(LocaleKeys.notices_title.tr(), style: const TextStyle(fontWeight: FontWeight.w700)),
             if (unread > 0) ...[
               SizedBox(width: sp.sm),
               Semantics(
-                label: 'notices.unreadCount'.tr(args: ['$unread']),
+                label: LocaleKeys.notices_unreadCount.tr(args: ['$unread']),
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: sp.sm, vertical: sp.xs),
                   decoration: BoxDecoration(color: cs.primary, borderRadius: BorderRadius.circular(99)),
@@ -70,17 +72,17 @@ class NoticesScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: unread == 0 ? null : () => _markAll(context, ref),
-            child: Text('notices.markAllRead'.tr()),
+            child: Text(LocaleKeys.notices_markAllRead.tr()),
           ),
           PopupMenuButton<_Menu>(
             onSelected: (m) => unawaited(_onMenu(context, ref, m)),
             itemBuilder: (_) => [
-              PopupMenuItem(value: _Menu.language, child: Text('menu.language'.tr())),
-              PopupMenuItem(value: _Menu.reload, child: Text('menu.reload'.tr())),
-              PopupMenuItem(value: _Menu.failLoad, child: Text('menu.failLoad'.tr())),
-              PopupMenuItem(value: _Menu.emptyLoad, child: Text('menu.emptyLoad'.tr())),
-              PopupMenuItem(value: _Menu.failSave, child: Text('menu.failSave'.tr())),
-              PopupMenuItem(value: _Menu.reset, child: Text('menu.reset'.tr())),
+              PopupMenuItem(value: _Menu.language, child: Text(LocaleKeys.menu_language.tr())),
+              PopupMenuItem(value: _Menu.reload, child: Text(LocaleKeys.menu_reload.tr())),
+              PopupMenuItem(value: _Menu.failLoad, child: Text(LocaleKeys.menu_failLoad.tr())),
+              PopupMenuItem(value: _Menu.emptyLoad, child: Text(LocaleKeys.menu_emptyLoad.tr())),
+              PopupMenuItem(value: _Menu.failSave, child: Text(LocaleKeys.menu_failSave.tr())),
+              PopupMenuItem(value: _Menu.reset, child: Text(LocaleKeys.menu_reset.tr())),
             ],
           ),
         ],
@@ -98,7 +100,7 @@ class NoticesScreen extends ConsumerWidget {
                   children: [
                     for (final f in NoticeFilter.values)
                       ChoiceChip(
-                        label: Text('filter.${f.name}'.tr()),
+                        label: Text(f.labelKey.tr()),
                         selected: view.filter == f,
                         onSelected: (_) => ref.read(noticeViewProvider.notifier).setFilter(f),
                       ),
@@ -111,7 +113,7 @@ class NoticesScreen extends ConsumerWidget {
               onRefresh: () async {
                 final ok = await controller.refresh();
                 if (!ok && context.mounted) {
-                  _snack(context, 'error.refreshFailed'.tr(), () => unawaited(controller.refresh()));
+                  _snack(context, LocaleKeys.error_refreshFailed.tr(), () => unawaited(controller.refresh()));
                 }
               },
               child: body,
@@ -128,8 +130,8 @@ class NoticesScreen extends ConsumerWidget {
       return _Centered(
         child: StateView(
           icon: Icons.campaign_outlined,
-          title: 'empty.title'.tr(),
-          subtitle: 'empty.subtitle'.tr(),
+          title: LocaleKeys.empty_title.tr(),
+          subtitle: LocaleKeys.empty_subtitle.tr(),
         ),
       );
     }
@@ -145,8 +147,8 @@ class NoticesScreen extends ConsumerWidget {
       return _Centered(
         child: StateView(
           icon: caughtUp ? Icons.check_circle_outline : Icons.inbox_outlined,
-          title: (caughtUp ? 'caughtUp.title' : 'noneInCategory.title').tr(),
-          subtitle: (caughtUp ? 'caughtUp.subtitle' : 'noneInCategory.subtitle').tr(),
+          title: (caughtUp ? LocaleKeys.caughtUp_title : LocaleKeys.noneInCategory_title).tr(),
+          subtitle: (caughtUp ? LocaleKeys.caughtUp_subtitle : LocaleKeys.noneInCategory_subtitle).tr(),
         ),
       );
     }
@@ -205,15 +207,15 @@ class NoticesScreen extends ConsumerWidget {
     if (!ok) {
       _snack(
         context,
-        (read ? 'error.markFailed' : 'error.markUnreadFailed').tr(),
+        (read ? LocaleKeys.error_markFailed : LocaleKeys.error_markUnreadFailed).tr(),
         () => unawaited(_setRead(context, ref, id, read: read, offerUndo: offerUndo)),
       );
     } else if (offerUndo) {
       _snack(
         context,
-        (read ? 'notices.markedRead' : 'notices.markedUnread').tr(),
+        (read ? LocaleKeys.notices_markedRead : LocaleKeys.notices_markedUnread).tr(),
         () => unawaited(_setRead(context, ref, id, read: !read)),
-        actionLabel: 'notices.undo'.tr(),
+        actionLabel: LocaleKeys.notices_undo.tr(),
       );
     }
   }
@@ -221,7 +223,7 @@ class NoticesScreen extends ConsumerWidget {
   Future<void> _markAll(BuildContext context, WidgetRef ref) async {
     final ok = await ref.read(noticesControllerProvider.notifier).markAllRead();
     if (!ok && context.mounted) {
-      _snack(context, 'error.markFailed'.tr(), () => unawaited(_markAll(context, ref)));
+      _snack(context, LocaleKeys.error_markFailed.tr(), () => unawaited(_markAll(context, ref)));
     }
   }
 
@@ -242,10 +244,10 @@ class NoticesScreen extends ConsumerWidget {
         debug.showEmpty();
       case _Menu.failSave:
         debug.failNextSave();
-        _info(context, 'menu.saveArmed'.tr());
+        _info(context, LocaleKeys.menu_saveArmed.tr());
       case _Menu.reset:
         await debug.resetDemoData();
-        if (context.mounted) _info(context, 'menu.resetDone'.tr());
+        if (context.mounted) _info(context, LocaleKeys.menu_resetDone.tr());
     }
   }
 
@@ -261,7 +263,7 @@ class NoticesScreen extends ConsumerWidget {
       ..showSnackBar(
         SnackBar(
           content: Text(message),
-          action: SnackBarAction(label: actionLabel ?? 'error.retry'.tr(), onPressed: onAction),
+          action: SnackBarAction(label: actionLabel ?? LocaleKeys.error_retry.tr(), onPressed: onAction),
         ),
       );
   }
@@ -292,7 +294,7 @@ class _SwipeBackground extends StatelessWidget {
           ),
           SizedBox(width: sp.sm),
           Text(
-            (isRead ? 'notices.swipeUnread' : 'notices.swipeRead').tr(),
+            (isRead ? LocaleKeys.notices_swipeUnread : LocaleKeys.notices_swipeRead).tr(),
             style: TextStyle(color: cs.onPrimaryContainer, fontWeight: FontWeight.w600),
           ),
         ],
