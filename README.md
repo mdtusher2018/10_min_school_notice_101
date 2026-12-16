@@ -284,16 +284,20 @@ to make it production-grade, in rough priority order. (Done already: the reposit
 All screenshots are from one phone. The recording walks through loading, opening a card,
 a failed save with rollback and Retry, and the error and empty states.
 
-Screen recording (30 s): `docs/demo.mp4`
-![image_1](docs/images/image_1.jpeg)
-![image_2](docs/images/image_2.jpeg)
-![image_3](docs/images/image_3.jpeg)
-![image_4](docs/images/image_4.jpeg)
-![image_5](docs/images/image_5.jpeg)
-![image_6](docs/images/image_6.jpeg)
-![image_7](docs/images/image_7.jpeg)
-![image_8](docs/images/image_8.jpeg)
-![video](docs/video.mp4)
+Screen recording (30 s): [`docs/demo.mp4`](docs/demo.mp4)
+
+<p align="center">
+  <img src="docs/images/image_1.jpeg" width="200" />
+  <img src="docs/images/image_2.jpeg" width="200" />
+  <img src="docs/images/image_3.jpeg" width="200" />
+  <img src="docs/images/image_4.jpeg" width="200" />
+</p>
+<p align="center">
+  <img src="docs/images/image_5.jpeg" width="200" />
+  <img src="docs/images/image_6.jpeg" width="200" />
+  <img src="docs/images/image_7.jpeg" width="200" />
+  <img src="docs/images/image_8.jpeg" width="200" />
+</p>
 
 ## AI usage log
 
