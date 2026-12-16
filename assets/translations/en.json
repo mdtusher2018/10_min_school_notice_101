@@ -1,0 +1,30 @@
+{
+  "app": { "title": "Notice 101" },
+  "notices": {
+    "title": "Notices",
+    "markAllRead": "Mark all read",
+    "new": "New",
+    "attachment": "Attachment",
+    "unreadCount": "{} unread"
+  },
+  "filter": { "all": "All", "unread": "Unread", "exams": "Exams", "classes": "Classes", "general": "General" },
+  "category": { "exams": "Exams", "classes": "Classes", "general": "General" },
+  "time": { "justNow": "Just now", "minutesAgo": "{} min ago", "hoursAgo": "{} h ago", "yesterday": "Yesterday" },
+  "empty": { "title": "No notices yet", "subtitle": "New notices from your school show up here" },
+  "caughtUp": { "title": "You're all caught up", "subtitle": "There are no unread notices right now." },
+  "noneInCategory": { "title": "Nothing here", "subtitle": "There are no notices in this category." },
+  "error": {
+    "title": "Couldn't load notices",
+    "subtitle": "Check your connection and try again.",
+    "retry": "Retry",
+    "refreshFailed": "Couldn't refresh. Showing saved notices.",
+    "markFailed": "Couldn't mark as read"
+  },
+  "menu": {
+    "language": "বাংলা",
+    "failLoad": "Fail next load (once)",
+    "failSave": "Fail next save (once)",
+    "emptyLoad": "Empty next load (once)",
+    "armed": "Ready. Pull to refresh or tap a notice."
+  }
+}

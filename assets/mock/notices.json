@@ -1,0 +1,127 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত",
+      "body_en": "The Model Test 2 routine is now available. Check your dates and rooms.",
+      "body_bn": "মডেল টেস্ট ২-এর রুটিন এখন পাওয়া যাচ্ছে। আপনার তারিখ ও কক্ষ দেখে নিন।",
+      "age_minutes": 120,
+      "is_read": false,
+      "link_url": "https://example.com/exam-routine.pdf"
+    },
+    {
+      "id": "n_002",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যোগ হয়েছে",
+      "body_en": "A live Physics revision class is scheduled for Thursday at 6 PM.",
+      "body_bn": "বৃহস্পতিবার সন্ধ্যা ৬টায় পদার্থবিজ্ঞানের একটি লাইভ রিভিশন ক্লাস হবে।",
+      "age_minutes": 1500,
+      "is_read": false
+    },
+    {
+      "id": "n_003",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "age_minutes": 200,
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "age_minutes": 300,
+      "is_read": false
+    },
+    {
+      "id": "n_005",
+      "category": "exams",
+      "title_en": "Model Test 1 results",
+      "title_bn": "মডেল টেস্ট ১-এর ফলাফল",
+      "body_en": "Results are out. Open the results page to see your score and feedback.",
+      "body_bn": "ফলাফল প্রকাশিত হয়েছে। আপনার নম্বর ও মতামত দেখতে ফলাফল পাতা খুলুন।",
+      "age_minutes": 2900,
+      "is_read": false,
+      "link_url": "https://example.com/results"
+    },
+    {
+      "id": "n_006",
+      "category": "classes",
+      "title_en": "Assignment due Friday",
+      "title_bn": "শুক্রবারের মধ্যে অ্যাসাইনমেন্ট জমা দিন",
+      "body_en": "Submit your Chemistry assignment before Friday 11 PM.",
+      "body_bn": "শুক্রবার রাত ১১টার আগে রসায়ন অ্যাসাইনমেন্ট জমা দিন।",
+      "age_minutes": 3100,
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "general",
+      "title_en": "Library hours changed",
+      "title_bn": "লাইব্রেরির সময়সূচি পরিবর্তন",
+      "body_en": "The library now closes at 8 PM on weekdays.",
+      "body_bn": "লাইব্রেরি এখন কর্মদিবসে রাত ৮টায় বন্ধ হবে।",
+      "age_minutes": 3500,
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "age_minutes": 4300,
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "ফি জমার অনুস্মারক",
+      "body_en": "Please pay this month's fee by the 10th to avoid a late charge.",
+      "body_bn": "বিলম্ব ফি এড়াতে অনুগ্রহ করে ১০ তারিখের মধ্যে এ মাসের ফি জমা দিন।",
+      "age_minutes": 5800,
+      "is_read": true
+    },
+    {
+      "id": "n_010",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "age_minutes": 7200,
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "age_minutes": 8600,
+      "is_read": true,
+      "link_url": "https://example.com/recording"
+    },
+    {
+      "id": "n_012",
+      "category": "general",
+      "title_en": "Scholarship applications open",
+      "title_bn": "বৃত্তির আবেদন শুরু",
+      "body_en": "Applications for the merit scholarship are open until the end of the month.",
+      "body_bn": "মেধাবৃত্তির আবেদন মাসের শেষ পর্যন্ত চলবে।",
+      "age_minutes": 10000,
+      "is_read": true
+    }
+  ]
+}
