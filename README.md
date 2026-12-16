@@ -281,25 +281,19 @@ to make it production-grade, in rough priority order. (Done already: the reposit
 
 ## Screenshots and screen recording
 
-All screenshots are from one phone. The 30-second recording walks through loading, opening a card,
+All screenshots are from one phone. The recording walks through loading, opening a card,
 a failed save with rollback and Retry, and the error and empty states.
 
-| Screen | File |
-|---|---|
-| Notices (list, unread highlighted) | `docs/screenshots/01_notices.png` |
-| Notice opened in place | `docs/screenshots/02_opened.png` |
-| Save failed (rollback + Retry snackbar) | `docs/screenshots/03_rollback.png` |
-| Loading (skeletons) | `docs/screenshots/04_loading.png` |
-| Empty | `docs/screenshots/05_empty.png` |
-| Error + Retry | `docs/screenshots/06_error.png` |
-| All caught up (Unread filter) | `docs/screenshots/07_caught_up.png` |
-| Bangla | `docs/screenshots/08_bangla.png` |
-| Dark mode | `docs/screenshots/09_dark.png` |
-
 Screen recording (30 s): `docs/demo.mp4`
-
-<!-- Optional: show them inline, for example
-![Notices](docs/screenshots/01_notices.png) -->
+![image_1](docs/images/image_1.jpeg)
+![image_2](docs/images/image_2.jpeg)
+![image_3](docs/images/image_3.jpeg)
+![image_4](docs/images/image_4.jpeg)
+![image_5](docs/images/image_5.jpeg)
+![image_6](docs/images/image_6.jpeg)
+![image_7](docs/images/image_7.jpeg)
+![image_8](docs/images/image_8.jpeg)
+![video](docs/video.mp4)
 
 ## AI usage log
 
