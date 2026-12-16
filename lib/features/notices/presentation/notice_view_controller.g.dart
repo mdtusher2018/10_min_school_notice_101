@@ -9,14 +9,20 @@ part of 'notice_view_controller.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// UI-only state: which chip is selected and which card is expanded.
+/// Watches the debug epoch, so a reload or reset also clears the filter and
+/// collapses any open card, with no manual reset code.
 
 @ProviderFor(NoticeView)
 final noticeViewProvider = NoticeViewProvider._();
 
 /// UI-only state: which chip is selected and which card is expanded.
+/// Watches the debug epoch, so a reload or reset also clears the filter and
+/// collapses any open card, with no manual reset code.
 final class NoticeViewProvider
     extends $NotifierProvider<NoticeView, NoticeViewState> {
   /// UI-only state: which chip is selected and which card is expanded.
+  /// Watches the debug epoch, so a reload or reset also clears the filter and
+  /// collapses any open card, with no manual reset code.
   NoticeViewProvider._()
     : super(
         from: null,
@@ -44,9 +50,11 @@ final class NoticeViewProvider
   }
 }
 
-String _$noticeViewHash() => r'e212e31b023cdad401598e273267d7b8cca6963a';
+String _$noticeViewHash() => r'e1686dd4d27c110b21e0a88c4dea810c9a8031c4';
 
 /// UI-only state: which chip is selected and which card is expanded.
+/// Watches the debug epoch, so a reload or reset also clears the filter and
+/// collapses any open card, with no manual reset code.
 
 abstract class _$NoticeView extends $Notifier<NoticeViewState> {
   NoticeViewState build();

@@ -13,7 +13,7 @@ part of 'notices_controller.dart';
 final noticesControllerProvider = NoticesControllerProvider._();
 
 final class NoticesControllerProvider
-    extends $AsyncNotifierProvider<NoticesController, List<Notice>> {
+    extends $NotifierProvider<NoticesController, NoticesState> {
   NoticesControllerProvider._()
     : super(
         from: null,
@@ -31,21 +31,29 @@ final class NoticesControllerProvider
   @$internal
   @override
   NoticesController create() => NoticesController();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NoticesState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NoticesState>(value),
+    );
+  }
 }
 
-String _$noticesControllerHash() => r'36c9039f87e3171a72c52e5e1f4b68a60740e99a';
+String _$noticesControllerHash() => r'56ee87e69c182d113ecabd8b9a552ad66e063ae4';
 
-abstract class _$NoticesController extends $AsyncNotifier<List<Notice>> {
-  FutureOr<List<Notice>> build();
+abstract class _$NoticesController extends $Notifier<NoticesState> {
+  NoticesState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<AsyncValue<List<Notice>>, List<Notice>>;
+    final ref = this.ref as $Ref<NoticesState, NoticesState>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<AsyncValue<List<Notice>>, List<Notice>>,
-              AsyncValue<List<Notice>>,
+              AnyNotifier<NoticesState, NoticesState>,
+              NoticesState,
               Object?,
               Object?
             >;
@@ -91,4 +99,4 @@ final class UnreadCountProvider extends $FunctionalProvider<int, int, int>
   }
 }
 
-String _$unreadCountHash() => r'af9a759c79decc165943b6fbb25f354654801edf';
+String _$unreadCountHash() => r'1f10dd7555bae026112d6befcfc31cbffe771d23';

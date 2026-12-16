@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'notice_repository.dart';
+part of 'notices_providers.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -8,14 +8,16 @@ part of 'notice_repository.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Presentation depends on this interface only. The concrete implementation is
-/// injected in `main.dart`, so screens never import the data layer.
+/// The feature's own wiring (its "DI file"). Presentation reads the interface
+/// from here and never imports `data/` directly. Adding a feature means adding
+/// one of these files, not editing `main.dart`.
 
 @ProviderFor(noticeRepository)
 final noticeRepositoryProvider = NoticeRepositoryProvider._();
 
-/// Presentation depends on this interface only. The concrete implementation is
-/// injected in `main.dart`, so screens never import the data layer.
+/// The feature's own wiring (its "DI file"). Presentation reads the interface
+/// from here and never imports `data/` directly. Adding a feature means adding
+/// one of these files, not editing `main.dart`.
 
 final class NoticeRepositoryProvider
     extends
@@ -25,8 +27,9 @@ final class NoticeRepositoryProvider
           NoticeRepository
         >
     with $Provider<NoticeRepository> {
-  /// Presentation depends on this interface only. The concrete implementation is
-  /// injected in `main.dart`, so screens never import the data layer.
+  /// The feature's own wiring (its "DI file"). Presentation reads the interface
+  /// from here and never imports `data/` directly. Adding a feature means adding
+  /// one of these files, not editing `main.dart`.
   NoticeRepositoryProvider._()
     : super(
         from: null,
@@ -60,4 +63,4 @@ final class NoticeRepositoryProvider
   }
 }
 
-String _$noticeRepositoryHash() => r'6e185768e69cbf093228fd91b9f5cf78e422d668';
+String _$noticeRepositoryHash() => r'e87b22bc2a6fb66b64c1a0f922f3be6116616a21';
