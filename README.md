@@ -284,7 +284,9 @@ to make it production-grade, in rough priority order. (Done already: the reposit
 All screenshots are from one phone. The recording walks through loading, opening a card,
 a failed save with rollback and Retry, and the error and empty states.
 
-Screen recording (30 s): [`docs/video.mp4`](docs/video.mp4)
+Screen recording (30 s):
+- YouTube: [Watch on YouTube](https://youtube.com/shorts/U7beGSN5Sgw)
+- File: [`docs/video.mp4`](docs/video.mp4)
 
 <p align="center">
   <img src="docs/images/image_1.jpeg" width="200" />
