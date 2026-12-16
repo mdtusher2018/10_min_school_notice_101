@@ -35,34 +35,47 @@ class NoticesScreen extends ConsumerWidget {
     final Widget body = switch (state) {
       NoticesLoading() => const SkeletonList(),
       NoticesFailed(:final failure) => _Centered(
-          child: StateView(
-            icon: Icons.warning_amber_rounded,
-            isError: true,
-            title: LocaleKeys.error_title.tr(),
-            subtitle: failure.subtitleKey.tr(),
-            actionLabel: LocaleKeys.error_retry.tr(),
-            onAction: controller.reload,
-          ),
+        child: StateView(
+          icon: Icons.warning_amber_rounded,
+          isError: true,
+          title: LocaleKeys.error_title.tr(),
+          subtitle: failure.subtitleKey.tr(),
+          actionLabel: LocaleKeys.error_retry.tr(),
+          onAction: controller.reload,
         ),
+      ),
       NoticesLoaded(:final notices) => _loaded(context, ref, notices, view),
     };
     final showFilters = state is NoticesLoaded && state.notices.isNotEmpty;
-
+    final hasNotices = state is NoticesLoaded && state.notices.isNotEmpty;
     return Scaffold(
       appBar: AppBar(
         title: Row(
           children: [
-            Text(LocaleKeys.notices_title.tr(), style: const TextStyle(fontWeight: FontWeight.w700)),
+            Text(
+              LocaleKeys.notices_title.tr(),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
             if (unread > 0) ...[
               SizedBox(width: sp.sm),
               Semantics(
                 label: LocaleKeys.notices_unreadCount.tr(args: ['$unread']),
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: sp.sm, vertical: sp.xs),
-                  decoration: BoxDecoration(color: cs.primary, borderRadius: BorderRadius.circular(99)),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: sp.sm,
+                    vertical: sp.xs,
+                  ),
+                  decoration: BoxDecoration(
+                    color: cs.primary,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
                   child: Text(
                     localizeDigits('$unread', lang),
-                    style: TextStyle(color: cs.onPrimary, fontSize: 12, fontWeight: FontWeight.w700),
+                    style: TextStyle(
+                      color: cs.onPrimary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),
@@ -70,19 +83,38 @@ class NoticesScreen extends ConsumerWidget {
           ],
         ),
         actions: [
-          TextButton(
-            onPressed: unread == 0 ? null : () => _markAll(context, ref),
-            child: Text(LocaleKeys.notices_markAllRead.tr()),
-          ),
+          if (hasNotices)
+            TextButton(
+              onPressed: unread == 0 ? null : () => _markAll(context, ref),
+              child: Text(LocaleKeys.notices_markAllRead.tr()),
+            ),
           PopupMenuButton<_Menu>(
             onSelected: (m) => unawaited(_onMenu(context, ref, m)),
             itemBuilder: (_) => [
-              PopupMenuItem(value: _Menu.language, child: Text(LocaleKeys.menu_language.tr())),
-              PopupMenuItem(value: _Menu.reload, child: Text(LocaleKeys.menu_reload.tr())),
-              PopupMenuItem(value: _Menu.failLoad, child: Text(LocaleKeys.menu_failLoad.tr())),
-              PopupMenuItem(value: _Menu.emptyLoad, child: Text(LocaleKeys.menu_emptyLoad.tr())),
-              PopupMenuItem(value: _Menu.failSave, child: Text(LocaleKeys.menu_failSave.tr())),
-              PopupMenuItem(value: _Menu.reset, child: Text(LocaleKeys.menu_reset.tr())),
+              PopupMenuItem(
+                value: _Menu.language,
+                child: Text(LocaleKeys.menu_language.tr()),
+              ),
+              PopupMenuItem(
+                value: _Menu.reload,
+                child: Text(LocaleKeys.menu_reload.tr()),
+              ),
+              PopupMenuItem(
+                value: _Menu.failLoad,
+                child: Text(LocaleKeys.menu_failLoad.tr()),
+              ),
+              PopupMenuItem(
+                value: _Menu.emptyLoad,
+                child: Text(LocaleKeys.menu_emptyLoad.tr()),
+              ),
+              PopupMenuItem(
+                value: _Menu.failSave,
+                child: Text(LocaleKeys.menu_failSave.tr()),
+              ),
+              PopupMenuItem(
+                value: _Menu.reset,
+                child: Text(LocaleKeys.menu_reset.tr()),
+              ),
             ],
           ),
         ],
@@ -102,7 +134,8 @@ class NoticesScreen extends ConsumerWidget {
                       ChoiceChip(
                         label: Text(f.labelKey.tr()),
                         selected: view.filter == f,
-                        onSelected: (_) => ref.read(noticeViewProvider.notifier).setFilter(f),
+                        onSelected: (_) =>
+                            ref.read(noticeViewProvider.notifier).setFilter(f),
                       ),
                   ],
                 ),
@@ -113,7 +146,11 @@ class NoticesScreen extends ConsumerWidget {
               onRefresh: () async {
                 final ok = await controller.refresh();
                 if (!ok && context.mounted) {
-                  _snack(context, LocaleKeys.error_refreshFailed.tr(), () => unawaited(controller.refresh()));
+                  _snack(
+                    context,
+                    LocaleKeys.error_refreshFailed.tr(),
+                    () => unawaited(controller.refresh()),
+                  );
                 }
               },
               child: body,
@@ -124,7 +161,12 @@ class NoticesScreen extends ConsumerWidget {
     );
   }
 
-  Widget _loaded(BuildContext context, WidgetRef ref, List<Notice> all, NoticeViewState view) {
+  Widget _loaded(
+    BuildContext context,
+    WidgetRef ref,
+    List<Notice> all,
+    NoticeViewState view,
+  ) {
     final sp = context.sp;
     if (all.isEmpty) {
       return _Centered(
@@ -147,8 +189,16 @@ class NoticesScreen extends ConsumerWidget {
       return _Centered(
         child: StateView(
           icon: caughtUp ? Icons.check_circle_outline : Icons.inbox_outlined,
-          title: (caughtUp ? LocaleKeys.caughtUp_title : LocaleKeys.noneInCategory_title).tr(),
-          subtitle: (caughtUp ? LocaleKeys.caughtUp_subtitle : LocaleKeys.noneInCategory_subtitle).tr(),
+          title:
+              (caughtUp
+                      ? LocaleKeys.caughtUp_title
+                      : LocaleKeys.noneInCategory_title)
+                  .tr(),
+          subtitle:
+              (caughtUp
+                      ? LocaleKeys.caughtUp_subtitle
+                      : LocaleKeys.noneInCategory_subtitle)
+                  .tr(),
         ),
       );
     }
@@ -163,7 +213,9 @@ class NoticesScreen extends ConsumerWidget {
           key: ValueKey('swipe_${n.id}'),
           // The card never leaves: swiping only toggles read/unread.
           confirmDismiss: (_) async {
-            unawaited(_setRead(context, ref, n.id, read: !n.isRead, offerUndo: true));
+            unawaited(
+              _setRead(context, ref, n.id, read: !n.isRead, offerUndo: true),
+            );
             return false;
           },
           background: _SwipeBackground(
@@ -202,18 +254,24 @@ class NoticesScreen extends ConsumerWidget {
     required bool read,
     bool offerUndo = false,
   }) async {
-    final ok = await ref.read(noticesControllerProvider.notifier).setRead(id, read);
+    final ok = await ref
+        .read(noticesControllerProvider.notifier)
+        .setRead(id, read);
     if (!context.mounted) return;
     if (!ok) {
       _snack(
         context,
-        (read ? LocaleKeys.error_markFailed : LocaleKeys.error_markUnreadFailed).tr(),
-        () => unawaited(_setRead(context, ref, id, read: read, offerUndo: offerUndo)),
+        (read ? LocaleKeys.error_markFailed : LocaleKeys.error_markUnreadFailed)
+            .tr(),
+        () => unawaited(
+          _setRead(context, ref, id, read: read, offerUndo: offerUndo),
+        ),
       );
     } else if (offerUndo) {
       _snack(
         context,
-        (read ? LocaleKeys.notices_markedRead : LocaleKeys.notices_markedUnread).tr(),
+        (read ? LocaleKeys.notices_markedRead : LocaleKeys.notices_markedUnread)
+            .tr(),
         () => unawaited(_setRead(context, ref, id, read: !read)),
         actionLabel: LocaleKeys.notices_undo.tr(),
       );
@@ -223,7 +281,11 @@ class NoticesScreen extends ConsumerWidget {
   Future<void> _markAll(BuildContext context, WidgetRef ref) async {
     final ok = await ref.read(noticesControllerProvider.notifier).markAllRead();
     if (!ok && context.mounted) {
-      _snack(context, LocaleKeys.error_markFailed.tr(), () => unawaited(_markAll(context, ref)));
+      _snack(
+        context,
+        LocaleKeys.error_markFailed.tr(),
+        () => unawaited(_markAll(context, ref)),
+      );
     }
   }
 
@@ -231,9 +293,13 @@ class NoticesScreen extends ConsumerWidget {
     final debug = ref.read(debugControllerProvider.notifier);
     switch (m) {
       case _Menu.language:
-        unawaited(context.setLocale(
-          context.locale.languageCode == 'en' ? const Locale('bn') : const Locale('en'),
-        ));
+        unawaited(
+          context.setLocale(
+            context.locale.languageCode == 'en'
+                ? const Locale('bn')
+                : const Locale('en'),
+          ),
+        );
       // The three reloads change debug state; the providers watching it rebuild
       // clean and fetch right away: skeleton for 5 s, then data / error / empty.
       case _Menu.reload:
@@ -257,13 +323,21 @@ class NoticesScreen extends ConsumerWidget {
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
-  void _snack(BuildContext context, String message, VoidCallback onAction, {String? actionLabel}) {
+  void _snack(
+    BuildContext context,
+    String message,
+    VoidCallback onAction, {
+    String? actionLabel,
+  }) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
           content: Text(message),
-          action: SnackBarAction(label: actionLabel ?? LocaleKeys.error_retry.tr(), onPressed: onAction),
+          action: SnackBarAction(
+            label: actionLabel ?? LocaleKeys.error_retry.tr(),
+            onPressed: onAction,
+          ),
         ),
       );
   }
@@ -289,13 +363,21 @@ class _SwipeBackground extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            isRead ? Icons.mark_email_unread_outlined : Icons.mark_email_read_outlined,
+            isRead
+                ? Icons.mark_email_unread_outlined
+                : Icons.mark_email_read_outlined,
             color: cs.onPrimaryContainer,
           ),
           SizedBox(width: sp.sm),
           Text(
-            (isRead ? LocaleKeys.notices_swipeUnread : LocaleKeys.notices_swipeRead).tr(),
-            style: TextStyle(color: cs.onPrimaryContainer, fontWeight: FontWeight.w600),
+            (isRead
+                    ? LocaleKeys.notices_swipeUnread
+                    : LocaleKeys.notices_swipeRead)
+                .tr(),
+            style: TextStyle(
+              color: cs.onPrimaryContainer,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
       ),
@@ -310,12 +392,12 @@ class _Centered extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, box) => SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: box.maxHeight),
-            child: Center(child: child),
-          ),
-        ),
-      );
+    builder: (context, box) => SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: box.maxHeight),
+        child: Center(child: child),
+      ),
+    ),
+  );
 }
