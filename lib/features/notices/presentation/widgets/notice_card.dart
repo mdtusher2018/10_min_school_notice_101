@@ -21,10 +21,10 @@ class NoticeCard extends StatelessWidget {
   final VoidCallback onTap;
 
   IconData get _icon => switch (notice.category) {
-        NoticeCategory.exams => Icons.campaign_outlined,
-        NoticeCategory.classes => Icons.videocam_outlined,
-        NoticeCategory.general => Icons.description_outlined,
-      };
+    NoticeCategory.exams => Icons.campaign_outlined,
+    NoticeCategory.classes => Icons.videocam_outlined,
+    NoticeCategory.general => Icons.description_outlined,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +33,8 @@ class NoticeCard extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final sp = context.sp;
     final unread = !notice.isRead;
-    final meta = '${relativeTime(notice.publishedAt, lang: lang)} · '
+    final meta =
+        '${relativeTime(notice.publishedAt, lang: lang)} · '
         '${notice.category.labelKey.tr()}';
 
     return AnimatedOpacity(
@@ -67,7 +68,10 @@ class NoticeCard extends StatelessWidget {
                         color: cs.primaryContainer,
                         borderRadius: BorderRadius.circular(sp.md),
                       ),
-                      child: Icon(_icon, color: unread ? cs.primary : cs.onSurfaceVariant),
+                      child: Icon(
+                        _icon,
+                        color: unread ? cs.primary : cs.onSurfaceVariant,
+                      ),
                     ),
                     SizedBox(width: sp.md),
                     Expanded(
@@ -77,11 +81,18 @@ class NoticeCard extends StatelessWidget {
                           Text(
                             notice.title(lang),
                             style: tt.titleMedium?.copyWith(
-                              fontWeight: unread ? FontWeight.w700 : FontWeight.w400,
+                              fontWeight: unread
+                                  ? FontWeight.w700
+                                  : FontWeight.w400,
                             ),
                           ),
                           SizedBox(height: sp.xs),
-                          Text(meta, style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                          Text(
+                            meta,
+                            style: tt.bodySmall?.copyWith(
+                              color: cs.onSurfaceVariant,
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -104,8 +115,13 @@ class NoticeCard extends StatelessWidget {
                                 if (notice.linkUrl != null) ...[
                                   SizedBox(height: sp.sm),
                                   Chip(
-                                    avatar: const Icon(Icons.attach_file, size: 18),
-                                    label: Text(LocaleKeys.notices_attachment.tr()),
+                                    avatar: const Icon(
+                                      Icons.attach_file,
+                                      size: 18,
+                                    ),
+                                    label: Text(
+                                      LocaleKeys.notices_attachment.tr(),
+                                    ),
                                   ),
                                 ],
                               ],
@@ -143,15 +159,18 @@ class _NewPill extends StatelessWidget {
           Container(
             width: 8,
             height: 8,
-            decoration: BoxDecoration(color: cs.primary, shape: BoxShape.circle),
+            decoration: BoxDecoration(
+              color: cs.primary,
+              shape: BoxShape.circle,
+            ),
           ),
           SizedBox(width: sp.xs),
           Text(
             label,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: cs.onPrimaryContainer,
-                ),
+              fontWeight: FontWeight.w700,
+              color: cs.onPrimaryContainer,
+            ),
           ),
         ],
       ),

@@ -2,7 +2,7 @@
 
 // ignore_for_file: constant_identifier_names
 
-abstract class  LocaleKeys {
+abstract class LocaleKeys {
   static const app_title = 'app.title';
   static const app = 'app';
   static const notices_title = 'notices.title';
@@ -57,5 +57,4 @@ abstract class  LocaleKeys {
   static const menu_saveArmed = 'menu.saveArmed';
   static const menu_resetDone = 'menu.resetDone';
   static const menu = 'menu';
-
 }

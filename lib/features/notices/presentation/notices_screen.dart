@@ -206,7 +206,7 @@ class NoticesScreen extends ConsumerWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: EdgeInsets.fromLTRB(sp.lg, sp.sm, sp.lg, sp.xl),
       itemCount: items.length,
-      separatorBuilder: (_, __) => SizedBox(height: sp.md),
+      separatorBuilder: (_, _) => SizedBox(height: sp.md),
       itemBuilder: (context, i) {
         final n = items[i];
         return Dismissible(

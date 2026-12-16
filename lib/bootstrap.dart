@@ -36,12 +36,16 @@ class _BootstrapState extends State<Bootstrap> {
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return _BootShell(
-            child: _BootError(onRetry: () => setState(() => _init = _initialize())),
+            child: _BootError(
+              onRetry: () => setState(() => _init = _initialize()),
+            ),
           );
         }
         final store = snapshot.data;
         if (store == null) {
-          return const _BootShell(child: Center(child: CircularProgressIndicator()));
+          return const _BootShell(
+            child: Center(child: CircularProgressIndicator()),
+          );
         }
         return EasyLocalization(
           supportedLocales: const [Locale('en'), Locale('bn')],
@@ -63,11 +67,11 @@ class _BootShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light(),
-        darkTheme: AppTheme.dark(),
-        home: Scaffold(body: child),
-      );
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.light(),
+    darkTheme: AppTheme.dark(),
+    home: Scaffold(body: child),
+  );
 }
 
 /// Plain English on purpose: localization itself may be what failed to start,
@@ -92,11 +96,21 @@ class _BootError extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.warning_amber_rounded, size: 48, color: context.colors.error),
+            Icon(
+              Icons.warning_amber_rounded,
+              size: 48,
+              color: context.colors.error,
+            ),
             SizedBox(height: sp.lg),
-            Text(_BootText.title, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              _BootText.title,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             SizedBox(height: sp.lg),
-            FilledButton(onPressed: onRetry, child: const Text(_BootText.retry)),
+            FilledButton(
+              onPressed: onRetry,
+              child: const Text(_BootText.retry),
+            ),
           ],
         ),
       ),

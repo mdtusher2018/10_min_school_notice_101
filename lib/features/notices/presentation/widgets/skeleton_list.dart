@@ -43,8 +43,8 @@ class _SkeletonListState extends State<SkeletonList>
         physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.all(sp.lg),
         itemCount: 5,
-        separatorBuilder: (_, __) => SizedBox(height: sp.lg),
-        itemBuilder: (_, __) => Row(
+        separatorBuilder: (_, _) => SizedBox(height: sp.lg),
+        itemBuilder: (_, _) => Row(
           children: [
             Container(
               width: 48,

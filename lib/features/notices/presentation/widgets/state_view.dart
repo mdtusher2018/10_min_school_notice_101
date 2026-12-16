@@ -40,7 +40,10 @@ class StateView extends StatelessWidget {
             ),
           ),
           SizedBox(height: sp.lg),
-          Text(title, style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            title,
+            style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          ),
           SizedBox(height: sp.xs),
           Text(
             subtitle,

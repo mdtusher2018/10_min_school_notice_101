@@ -15,8 +15,7 @@ sealed class AppFailure implements Exception {
       return switch (error.type) {
         DioExceptionType.connectionTimeout ||
         DioExceptionType.sendTimeout ||
-        DioExceptionType.receiveTimeout =>
-          TimeoutFailure(error),
+        DioExceptionType.receiveTimeout => TimeoutFailure(error),
         DioExceptionType.connectionError => NetworkFailure(error),
         DioExceptionType.badResponse => _fromStatus(error),
         _ => UnknownFailure(error),
@@ -34,9 +33,9 @@ sealed class AppFailure implements Exception {
 
   /// Translation key for the friendly sentence shown under an error title.
   String get subtitleKey => switch (this) {
-        NetworkFailure() || TimeoutFailure() => LocaleKeys.error_subtitle,
-        _ => LocaleKeys.error_subtitleGeneric,
-      };
+    NetworkFailure() || TimeoutFailure() => LocaleKeys.error_subtitle,
+    _ => LocaleKeys.error_subtitleGeneric,
+  };
 }
 
 final class NetworkFailure extends AppFailure {

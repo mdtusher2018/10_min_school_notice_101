@@ -16,39 +16,39 @@ class NoticeRepositoryImpl implements NoticeRepository {
 
   @override
   Future<List<Notice>> fetchNotices() => guardFailures(() async {
-        final res = await _dio.get<Map<String, dynamic>>(ApiEndpoints.notices);
-        final raw = (res.data!['notices'] as List).cast<Map<String, dynamic>>();
-        final local = _store.load();
-        final notices = [for (final j in raw) _toNotice(j, local)]
-          ..sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
-        _knownIds = {for (final n in notices) n.id};
-        _readIds = {
-          for (final n in notices)
-            if (n.isRead) n.id,
-        };
-        return notices;
-      });
+    final res = await _dio.get<Map<String, dynamic>>(ApiEndpoints.notices);
+    final raw = (res.data!['notices'] as List).cast<Map<String, dynamic>>();
+    final local = _store.load();
+    final notices = [for (final j in raw) _toNotice(j, local)]
+      ..sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
+    _knownIds = {for (final n in notices) n.id};
+    _readIds = {
+      for (final n in notices)
+        if (n.isRead) n.id,
+    };
+    return notices;
+  });
 
   @override
   Future<void> markRead(String id) => guardFailures(() async {
-        await _dio.post<Map<String, dynamic>>(ApiEndpoints.markRead(id));
-        _readIds.add(id);
-        await _persist();
-      });
+    await _dio.post<Map<String, dynamic>>(ApiEndpoints.markRead(id));
+    _readIds.add(id);
+    await _persist();
+  });
 
   @override
   Future<void> markUnread(String id) => guardFailures(() async {
-        await _dio.post<Map<String, dynamic>>(ApiEndpoints.markUnread(id));
-        _readIds.remove(id);
-        await _persist();
-      });
+    await _dio.post<Map<String, dynamic>>(ApiEndpoints.markUnread(id));
+    _readIds.remove(id);
+    await _persist();
+  });
 
   @override
   Future<void> markAllRead() => guardFailures(() async {
-        await _dio.post<Map<String, dynamic>>(ApiEndpoints.readAll);
-        _readIds = {..._knownIds};
-        await _persist();
-      });
+    await _dio.post<Map<String, dynamic>>(ApiEndpoints.readAll);
+    _readIds = {..._knownIds};
+    await _persist();
+  });
 
   /// Runs only after the server accepted the change. A storage hiccup must not
   /// undo a save that actually succeeded, so it is logged, not thrown.

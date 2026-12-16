@@ -36,7 +36,8 @@ class InMemoryKeyValueStore implements LocalStorageService {
   List<String>? getStringList(String key) => _data[key];
 
   @override
-  Future<void> setStringList(String key, List<String> value) async => _data[key] = value;
+  Future<void> setStringList(String key, List<String> value) async =>
+      _data[key] = value;
 
   @override
   Future<void> remove(String key) async => _data.remove(key);

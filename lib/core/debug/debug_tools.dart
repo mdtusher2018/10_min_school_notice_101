@@ -6,7 +6,8 @@ import 'package:notice_101/core/storage/key_value_store.dart';
 import 'package:notice_101/core/storage/storage_keys.dart';
 
 final mockNoticesAdapterProvider = Provider<MockNoticesAdapter>(
-  (ref) => MockNoticesAdapter(debug: ref.read(debugControllerProvider.notifier)),
+  (ref) =>
+      MockNoticesAdapter(debug: ref.read(debugControllerProvider.notifier)),
 );
 
 /// Everything a demo needs to get back to a clean slate.

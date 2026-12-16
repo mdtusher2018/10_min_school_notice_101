@@ -24,14 +24,19 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
   final double xl;
 
   @override
-  AppSpacing copyWith({double? xs, double? sm, double? md, double? lg, double? xl}) =>
-      AppSpacing(
-        xs: xs ?? this.xs,
-        sm: sm ?? this.sm,
-        md: md ?? this.md,
-        lg: lg ?? this.lg,
-        xl: xl ?? this.xl,
-      );
+  AppSpacing copyWith({
+    double? xs,
+    double? sm,
+    double? md,
+    double? lg,
+    double? xl,
+  }) => AppSpacing(
+    xs: xs ?? this.xs,
+    sm: sm ?? this.sm,
+    md: md ?? this.md,
+    lg: lg ?? this.lg,
+    xl: xl ?? this.xl,
+  );
 
   @override
   AppSpacing lerp(ThemeExtension<AppSpacing>? other, double t) =>
@@ -45,16 +50,17 @@ extension AppThemeX on BuildContext {
 
 abstract final class AppTheme {
   static ThemeData light() {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
-      brightness: Brightness.light,
-    ).copyWith(
-      primary: AppColors.primary,
-      primaryContainer: AppColors.tint,
-      onPrimaryContainer: AppColors.ink,
-      onSurface: AppColors.ink,
-      error: AppColors.danger,
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          brightness: Brightness.light,
+        ).copyWith(
+          primary: AppColors.primary,
+          primaryContainer: AppColors.tint,
+          onPrimaryContainer: AppColors.ink,
+          onSurface: AppColors.ink,
+          error: AppColors.danger,
+        );
     return _build(scheme);
   }
 
@@ -67,16 +73,16 @@ abstract final class AppTheme {
   }
 
   static ThemeData _build(ColorScheme scheme) => ThemeData(
-        useMaterial3: true,
-        colorScheme: scheme,
-        scaffoldBackgroundColor: scheme.surface,
-        extensions: const [AppSpacing()],
-        appBarTheme: AppBarTheme(
-          backgroundColor: scheme.surface,
-          foregroundColor: scheme.onSurface,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-        ),
-        snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
-      );
+    useMaterial3: true,
+    colorScheme: scheme,
+    scaffoldBackgroundColor: scheme.surface,
+    extensions: const [AppSpacing()],
+    appBarTheme: AppBarTheme(
+      backgroundColor: scheme.surface,
+      foregroundColor: scheme.onSurface,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+    ),
+    snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+  );
 }

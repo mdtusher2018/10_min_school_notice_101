@@ -16,14 +16,22 @@ String relativeTime(DateTime t, {required String lang, DateTime? now}) {
   final diff = current.difference(t);
   if (diff.inMinutes < 1) return LocaleKeys.time_justNow.tr();
   if (diff.inMinutes < 60) {
-    return localizeDigits(LocaleKeys.time_minutesAgo.tr(args: ['${diff.inMinutes}']), lang);
+    return localizeDigits(
+      LocaleKeys.time_minutesAgo.tr(args: ['${diff.inMinutes}']),
+      lang,
+    );
   }
   if (diff.inHours < 24) {
-    return localizeDigits(LocaleKeys.time_hoursAgo.tr(args: ['${diff.inHours}']), lang);
+    return localizeDigits(
+      LocaleKeys.time_hoursAgo.tr(args: ['${diff.inHours}']),
+      lang,
+    );
   }
-  final days = DateTime(current.year, current.month, current.day)
-      .difference(DateTime(t.year, t.month, t.day))
-      .inDays;
+  final days = DateTime(
+    current.year,
+    current.month,
+    current.day,
+  ).difference(DateTime(t.year, t.month, t.day)).inDays;
   if (days == 1) return LocaleKeys.time_yesterday.tr();
   return DateFormat('EEE', lang).format(t);
 }

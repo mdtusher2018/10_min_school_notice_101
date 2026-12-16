@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
@@ -35,7 +34,9 @@ class MockNoticesAdapter implements HttpClientAdapter {
     }
     final cached = _items;
     if (cached != null) return cached;
-    final raw = jsonDecode(await rootBundle.loadString(assetPath)) as Map<String, dynamic>;
+    final raw = jsonDecode(
+      await rootBundle.loadString(assetPath),
+    ) as Map<String, dynamic>;
     return _items = [
       for (final m in (raw['notices'] as List).cast<Map<String, dynamic>>())
         Map<String, dynamic>.of(m),
@@ -56,7 +57,9 @@ class MockNoticesAdapter implements HttpClientAdapter {
         : (debug.takeSaveFailure() ? LoadScenario.fail : LoadScenario.normal);
     await Future<void>.delayed(isGet ? kListLatency : kWriteLatency);
 
-    if (scenario == LoadScenario.fail) return _json({'error': 'server_error'}, 500);
+    if (scenario == LoadScenario.fail) {
+      return _json({'error': 'server_error'}, 500);
+    }
 
     final items = await _load();
     final uri = options.uri;
@@ -71,7 +74,10 @@ class MockNoticesAdapter implements HttpClientAdapter {
               for (final m in items)
                 if (!onlyUnread || m['is_read'] == false) _publish(m, now),
             ];
-      return _json({'server_time': now.toIso8601String(), 'notices': notices}, 200);
+      return _json({
+        'server_time': now.toIso8601String(),
+        'notices': notices,
+      }, 200);
     }
 
     if (!isGet && path == ApiEndpoints.readAll) {
@@ -102,22 +108,25 @@ class MockNoticesAdapter implements HttpClientAdapter {
   Map<String, dynamic> _publish(Map<String, dynamic> m, DateTime now) {
     final out = Map<String, dynamic>.of(m);
     final age = out.remove('age_minutes') as int;
-    out['published_at'] = now.subtract(Duration(minutes: age)).toIso8601String();
+    out['published_at'] = now
+        .subtract(Duration(minutes: age))
+        .toIso8601String();
     return out;
   }
 
   ResponseBody _json(Object body, int status) => ResponseBody.fromString(
-        jsonEncode(body),
-        status,
-        headers: {
-          Headers.contentTypeHeader: [Headers.jsonContentType],
-        },
-      );
+    jsonEncode(body),
+    status,
+    headers: {
+      Headers.contentTypeHeader: [Headers.jsonContentType],
+    },
+  );
 
   @override
   void close({bool force = false}) {}
 }
 
 final mockNoticesAdapterProvider = Provider<MockNoticesAdapter>(
-  (ref) => MockNoticesAdapter(debug: ref.read(debugControllerProvider.notifier)),
+  (ref) =>
+      MockNoticesAdapter(debug: ref.read(debugControllerProvider.notifier)),
 );

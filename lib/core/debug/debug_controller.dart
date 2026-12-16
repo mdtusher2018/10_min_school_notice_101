@@ -31,13 +31,12 @@ class DebugState {
     bool? failNextSave,
     int? epoch,
     int? dataVersion,
-  }) =>
-      DebugState(
-        nextLoad: nextLoad ?? this.nextLoad,
-        failNextSave: failNextSave ?? this.failNextSave,
-        epoch: epoch ?? this.epoch,
-        dataVersion: dataVersion ?? this.dataVersion,
-      );
+  }) => DebugState(
+    nextLoad: nextLoad ?? this.nextLoad,
+    failNextSave: failNextSave ?? this.failNextSave,
+    epoch: epoch ?? this.epoch,
+    dataVersion: dataVersion ?? this.dataVersion,
+  );
 }
 
 /// The reviewer's remote control. Every action changes Riverpod state; the
@@ -63,7 +62,10 @@ class DebugController extends Notifier<DebugState> {
   /// clears switches, then reloads everything.
   Future<void> resetDemoData() async {
     await ref.read(keyValueStoreProvider).remove(StorageKeys.noticesReadIds);
-    state = DebugState(epoch: state.epoch + 1, dataVersion: state.dataVersion + 1);
+    state = DebugState(
+      epoch: state.epoch + 1,
+      dataVersion: state.dataVersion + 1,
+    );
   }
 
   void _reload({LoadScenario nextLoad = LoadScenario.normal}) {
@@ -76,7 +78,9 @@ class DebugController extends Notifier<DebugState> {
 
   LoadScenario takeLoadScenario() {
     final scenario = state.nextLoad;
-    if (scenario != LoadScenario.normal) state = state.copyWith(nextLoad: LoadScenario.normal);
+    if (scenario != LoadScenario.normal) {
+      state = state.copyWith(nextLoad: LoadScenario.normal);
+    }
     return scenario;
   }
 

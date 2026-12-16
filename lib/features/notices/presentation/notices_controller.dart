@@ -26,7 +26,9 @@ class NoticesController extends _$NoticesController {
     _inFlight.clear();
     _markingAll = false;
     final generation = ++_generation;
-    ref.onDispose(() => _generation++); // late answers from old runs are ignored
+    ref.onDispose(
+      () => _generation++,
+    ); // late answers from old runs are ignored
 
     // Microtask: providers must not modify other providers while building.
     Future.microtask(() => _load(generation, repo));
@@ -68,7 +70,9 @@ class NoticesController extends _$NoticesController {
   /// Optimistic. Returns false only when the save failed (and was rolled back).
   Future<bool> setRead(String id, bool read) async {
     final current = state;
-    if (current is! NoticesLoaded || _inFlight.contains(id)) return true; // double-tap guard
+    if (current is! NoticesLoaded || _inFlight.contains(id)) {
+      return true; // double-tap guard
+    }
     final target = current.notices.where((n) => n.id == id).firstOrNull;
     if (target == null || target.isRead == read) return true;
 
@@ -80,7 +84,9 @@ class NoticesController extends _$NoticesController {
       await (read ? repo.markRead(id) : repo.markUnread(id));
       return true;
     } on AppFailure {
-      if (generation != _generation) return true; // state was rebuilt; nothing to undo
+      if (generation != _generation) {
+        return true; // state was rebuilt; nothing to undo
+      }
       _apply({id}, !read); // rollback
       return false;
     } finally {
@@ -90,7 +96,9 @@ class NoticesController extends _$NoticesController {
 
   Future<bool> markAllRead() async {
     final current = state;
-    if (current is! NoticesLoaded || _markingAll) return true; // double-tap guard
+    if (current is! NoticesLoaded || _markingAll) {
+      return true; // double-tap guard
+    }
     final ids = {
       for (final n in current.notices)
         if (!n.isRead) n.id,
@@ -116,7 +124,8 @@ class NoticesController extends _$NoticesController {
     final current = state;
     if (current is! NoticesLoaded) return;
     state = NoticesLoaded([
-      for (final n in current.notices) ids.contains(n.id) ? n.copyWith(isRead: read) : n,
+      for (final n in current.notices)
+        ids.contains(n.id) ? n.copyWith(isRead: read) : n,
     ]);
   }
 }
@@ -124,5 +133,7 @@ class NoticesController extends _$NoticesController {
 @riverpod
 int unreadCount(Ref ref) {
   final state = ref.watch(noticesControllerProvider);
-  return state is NoticesLoaded ? state.notices.where((n) => !n.isRead).length : 0;
+  return state is NoticesLoaded
+      ? state.notices.where((n) => !n.isRead).length
+      : 0;
 }
