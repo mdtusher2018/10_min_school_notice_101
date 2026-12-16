@@ -94,7 +94,7 @@ Layering: presentation talks to the `NoticeRepository` interface through its pro
   JSON and storage errors all become an `AppFailure`. Features decide what to do (roll back, show Retry)
   and never inspect `DioException`.
 - **Double-tap protection.** A per-id in-flight set, plus a flag for Mark all. A second tap during a save
-  is a no-op (unit tested).
+  is a no-op.
 - **Persist only after success.** The read ids are written to local storage after the mock server accepts
   the change, so a failed save never leaves a phantom "read" on disk. A storage hiccup after a successful
   save is logged, not thrown, so it cannot undo a save that worked.
@@ -149,7 +149,7 @@ not a blank label at runtime.
 - `?filter=unread` is implemented in the mock API but the app filters on the client, so the app never calls it.
 - Naming is not fully consistent: the storage interface is `LocalStorageService`, but its file, implementation
   and provider are still called `key_value_store.dart`, `SharedPrefsKeyValueStore` and `keyValueStoreProvider`.
-- Tests cover the controller and the failure mapping. There are no widget or golden tests yet.
+- No automated tests. The states and the rollback were verified by hand with the debug menu.
 - Some sizes in the notice card (icon box, font size) are literals rather than theme tokens.
 - Cards do not announce "unread" to screen readers (the count badge does).
 
@@ -208,9 +208,8 @@ to make it production-grade, in rough priority order. (Done already: the reposit
     - Pinning raises the bar against man-in-the-middle attacks. It is one layer, not a replacement for
       server-side auth.
 11. **Offline cache** for the list, so the last good list shows when the network is down (stale-while-revalidate).
-12. **Quality:** a test that checks `en.json` and `bn.json` have the same keys, widget and golden tests
-    (light, dark, English, Bangla), an accessibility pass (TalkBack and VoiceOver, large text), and CI
-    running analyze, format and tests.
+12. **Quality:** an accessibility pass (TalkBack and VoiceOver, large text), and CI running analyze and
+    format.
 
 ## AI usage log
 
