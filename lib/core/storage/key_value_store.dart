@@ -3,13 +3,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Storage service. Features depend on this interface, never on a plugin, so
 /// the backend (SharedPreferences, Hive, secure storage) can change in one place.
-abstract interface class KeyValueStore {
+abstract interface class LocalStorageService {
   List<String>? getStringList(String key);
   Future<void> setStringList(String key, List<String> value);
   Future<void> remove(String key);
 }
 
-class SharedPrefsKeyValueStore implements KeyValueStore {
+class SharedPrefsKeyValueStore implements LocalStorageService {
   SharedPrefsKeyValueStore(this._prefs);
   final SharedPreferences _prefs;
 
@@ -29,7 +29,7 @@ class SharedPrefsKeyValueStore implements KeyValueStore {
 
 /// Fallback when real storage can't start: the app still works, it just
 /// forgets read state on restart.
-class InMemoryKeyValueStore implements KeyValueStore {
+class InMemoryKeyValueStore implements LocalStorageService {
   final _data = <String, List<String>>{};
 
   @override
@@ -43,6 +43,6 @@ class InMemoryKeyValueStore implements KeyValueStore {
 }
 
 /// Overridden once in the bootstrap, with the already-initialized store.
-final keyValueStoreProvider = Provider<KeyValueStore>(
+final keyValueStoreProvider = Provider<LocalStorageService>(
   (ref) => throw UnimplementedError('keyValueStoreProvider must be overridden'),
 );

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'notices_providers.dart';
+part of 'dependency.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -8,16 +8,9 @@ part of 'notices_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The feature's own wiring (its "DI file"). Presentation reads the interface
-/// from here and never imports `data/` directly. Adding a feature means adding
-/// one of these files, not editing `main.dart`.
 
 @ProviderFor(noticeRepository)
 final noticeRepositoryProvider = NoticeRepositoryProvider._();
-
-/// The feature's own wiring (its "DI file"). Presentation reads the interface
-/// from here and never imports `data/` directly. Adding a feature means adding
-/// one of these files, not editing `main.dart`.
 
 final class NoticeRepositoryProvider
     extends
@@ -27,9 +20,6 @@ final class NoticeRepositoryProvider
           NoticeRepository
         >
     with $Provider<NoticeRepository> {
-  /// The feature's own wiring (its "DI file"). Presentation reads the interface
-  /// from here and never imports `data/` directly. Adding a feature means adding
-  /// one of these files, not editing `main.dart`.
   NoticeRepositoryProvider._()
     : super(
         from: null,

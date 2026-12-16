@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:notice_101/app.dart';
 import 'package:notice_101/core/storage/key_value_store.dart';
@@ -16,9 +16,9 @@ class Bootstrap extends StatefulWidget {
 }
 
 class _BootstrapState extends State<Bootstrap> {
-  late Future<KeyValueStore> _init = _initialize();
+  late Future<LocalStorageService> _init = _initialize();
 
-  Future<KeyValueStore> _initialize() async {
+  Future<LocalStorageService> _initialize() async {
     await EasyLocalization.ensureInitialized(); // fatal if it fails
     try {
       return SharedPrefsKeyValueStore(await SharedPreferences.getInstance());
@@ -31,7 +31,7 @@ class _BootstrapState extends State<Bootstrap> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<KeyValueStore>(
+    return FutureBuilder<LocalStorageService>(
       future: _init,
       builder: (context, snapshot) {
         if (snapshot.hasError) {

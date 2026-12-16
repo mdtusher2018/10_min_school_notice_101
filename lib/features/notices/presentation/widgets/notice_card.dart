@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 import 'package:notice_101/features/notices/domain/notice.dart';
 import 'package:notice_101/features/notices/presentation/utils/formatters.dart';

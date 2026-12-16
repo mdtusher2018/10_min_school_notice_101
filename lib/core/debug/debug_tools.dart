@@ -15,7 +15,7 @@ class DebugTools {
 
   final DebugFlags flags;
   final MockNoticesAdapter adapter;
-  final KeyValueStore store;
+  final LocalStorageService store;
 
   Future<void> resetDemoData() async {
     flags.reset();

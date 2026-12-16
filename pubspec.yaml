@@ -19,6 +19,7 @@ dependencies:
   easy_localization: 
   shared_preferences: 
   intl: 
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

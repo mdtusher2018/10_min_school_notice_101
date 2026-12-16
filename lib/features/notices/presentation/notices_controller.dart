@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:notice_101/core/debug/debug_controller.dart';
+import 'package:notice_101/core/di/dependency.dart';
 import 'package:notice_101/core/error/app_failure.dart';
 import 'package:notice_101/features/notices/domain/notice_repository.dart';
-import 'package:notice_101/features/notices/notices_providers.dart';
 import 'package:notice_101/features/notices/presentation/notices_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

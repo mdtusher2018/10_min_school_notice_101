@@ -5,7 +5,7 @@ import 'package:notice_101/core/storage/storage_keys.dart';
 /// server's own flags are used until the first local change.
 class ReadStore {
   ReadStore(this._store);
-  final KeyValueStore _store;
+  final LocalStorageService _store;
 
   Set<String>? load() => _store.getStringList(StorageKeys.noticesReadIds)?.toSet();
 
